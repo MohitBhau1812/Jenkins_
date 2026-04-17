@@ -1,0 +1,35 @@
+STEP 1:
+-> Open Jenkins
+-> On the left-hand sidebar, click New Item.
+-> Enter Item Name: Type simple-pipeline.
+-> Select Type: Choose Pipeline (this allows you to write "Infrastructure as Code").
+-> Click OK at the bottom
+
+STEP 2:
+-> Configure the Script in pipeline.
+-> pipeline {
+    agent any // This tells Jenkins to run this pipeline on any available executor
+    
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building the project...' 
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying the application...'
+            }
+        }
+    }
+}
+
+STEP 3:
+-> click on save and build it by clicking on build now 
+-> check the build history and click on the dots(...)
+-> now click on Console Output and see the build, test and Deploy project.
